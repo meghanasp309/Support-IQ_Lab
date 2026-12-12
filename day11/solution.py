@@ -8,6 +8,7 @@ SCORE_ROWS = [
     {"id": 4, "score": 0.69},
 ]
 
+
 def should_promote(candidate, prod, metric, min_delta):
     """Check whether the candidate meets the promotion criteria."""
 
@@ -15,8 +16,6 @@ def should_promote(candidate, prod, metric, min_delta):
         return False
 
     return candidate[metric] >= prod[metric] + min_delta
-
-    raise NotImplementedError
 
 
 def passes_gates(candidate, gates):
@@ -26,15 +25,13 @@ def passes_gates(candidate, gates):
         if metric not in candidate:
             return False
 
-        if op == "min" and not candidate[metric] >= value:
+        if op == "min" and not (candidate[metric] >= value):
             return False
 
-        if op == "max" and not candidate[metric] <= value:
+        if op == "max" and not (candidate[metric] <= value):
             return False
 
     return True
-
-    raise NotImplementedError
 
 
 def batch_predict(rows, threshold):
@@ -44,8 +41,6 @@ def batch_predict(rows, threshold):
         row["id"] for row in rows
         if row["score"] >= threshold
     )
-
-    raise NotImplementedError
 
 
 if __name__ == "__main__":
@@ -78,3 +73,5 @@ if __name__ == "__main__":
     assert batch_predict(SCORE_ROWS, 0.00) == [1, 2, 3, 4]
     assert batch_predict([], 0.70) == []
     assert batch_predict(SCORE_ROWS[::-1], 0.70) == [1, 3]
+
+    print("All 13 tests passed successfully!")
