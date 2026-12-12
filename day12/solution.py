@@ -1,6 +1,11 @@
-
 import json
 
+SCHEMA = {"category": "str", "priority": "int", "escalate": "bool"}
+
+GOOD = '{"category": "billing", "priority": 4, "escalate": true}'
+BAD_TYPE = '{"category": "billing", "priority": "high", "escalate": true}'
+MISSING = '{"category": "billing", "escalate": true}'
+MALFORMED = '{"category": "billing", "priority": 4,'
 
 def _reject_json_constant(value: str) -> None:
     """Reject NaN and Infinity, which are outside the JSON standard."""
